@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-danger fw-bold">Incident Reports Dashboard</h2>
+    <p class="text-muted mb-4">Total reports: <strong>{{ reports.count }}</strong></p>
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if reports %}
+    <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>#ID</th>
+                    <th>Type of Violence</th>
+                    <th>Incident Date</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Submitted On</th>
+                    <th>Evidence</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in reports %}
+                <tr>
+                    <td><strong>#{{ report.id }}</strong></td>
+                    <td>{{ report.get_violence_type_display }}</td>
+                    <td>{{ report.incident_date|date:"d M Y, H:i" }}</td>
+                    <td>{{ report.location|default:"Not provided" }}</td>
+                    <td>
+                        <!-- Status Update Form -->
+                        <form method="post" class="d-flex align-items-center gap-2 mb-2">
+                            {% csrf_token %}
+                            <input type="hidden" name="report_id" value="{{ report.id }}">
+                            <select name="new_status" class="form-select form-select-sm w-auto">
+                                <option value="pending" {% if report.status == 'pending' %}selected{% endif %}>Pending</option>
+                                <option value="reviewed" {% if report.status == 'reviewed' %}selected{% endif %}>Reviewed</option>
+                                <option value="escalated" {% if report.status == 'escalated' %}selected{% endif %}>Escalated</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-success">Update</button>
+                        </form>
+
+                        <!-- Visual Status Badge -->
+                        {% if report.status == 'pending' %}
+                            <span class="badge bg-warning text-dark fs-6">Pending Review</span>
+                        {% elif report.status == 'reviewed' %}
+                            <span class="badge bg-info fs-6">Reviewed</span>
+                        {% elif report.status == 'escalated' %}
+                            <span class="badge bg-success fs-6">Escalated</span>
+                        {% else %}
+                            <span class="badge bg-secondary fs-6">{{ report.get_status_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ report.created_at|date:"d M Y, H:i" }}</td>
+                    <td>
+                        {% if report.evidence %}
+                            <a href="{{ report.evidence.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                View Evidence
+                            </a>
+                        {% else %}
+                            <span class="text-muted small">No evidence</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'admin:reports_report_change' report.id %}" 
+                           class="btn btn-sm btn-primary" target="_blank">
+                            Full Edit
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <div class="alert alert-info">
+            <h5>No reports submitted yet</h5>
+            <p class="mb-0">When anonymous reports are submitted, they will appear here for review and action.</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="mt-5">
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary">← Back to Public Site</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1 class="display-3 fw-bold">Break the Silence</h1>
+        <p class="lead my-4">You are not alone. Report gender-based violence safely and anonymously.</p>
+        <a href="{% url 'report' %}" class="btn btn-light btn-lg px-5 shadow">Report an Incident</a>
+        <p class="mt-4 small">100% Anonymous • Secure • Your voice matters</p>
+    </div>
+</section>
+
+<div class="container py-5 text-center">
+    <div class="row g-5">
+        <div class="col-md-4">
+            <h4>🔒 Anonymous</h4>
+            <p>No name or login required</p>
+        </div>
+        <div class="col-md-4">
+            <h4>🛡️ Safe</h4>
+            <p>All reports are confidential</p>
+        </div>
+        <div class="col-md-4">
+            <h4>🤝 Supported</h4>
+            <p>Help is available 24/7</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

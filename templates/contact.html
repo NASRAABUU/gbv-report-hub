@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Resources & Contact{% endblock %}
+
+{% block content %}
+<!-- Girlish Hero Section -->
+<section class="hero" style="background: linear-gradient(rgba(180, 100, 200, 0.85), rgba(220, 150, 230, 0.85)),
+    url('https://img.freepik.com/premium-photo/unity-strength-women-silhouettes-purplepink-wash_818261-31532.jpg') center/cover no-repeat;
+    min-height: 70vh; display: flex; align-items: center;">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold text-white" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.7);">You Are Not Alone</h1>
+        <p class="lead text-white my-4" style="text-shadow: 1px 1px 5px rgba(0,0,0,0.7);">Find support, resources, and ways to connect. We're here for you.</p>
+    </div>
+</section>
+
+<!-- Success Message Display -->
+<div class="container mt-4 mb-3">
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <strong>{{ message }}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Resources & Helplines -->
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-0 p-4" style="background: linear-gradient(to bottom, #f5e1fd, #ffe8ff); border-radius: 20px;">
+                <h3 class="text-center mb-4 text-danger fw-bold">Immediate Help & Hotlines</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item bg-transparent"><strong>US National Domestic Violence Hotline:</strong> 1-800-799-7233 (SAFE)</li>
+                    <li class="list-group-item bg-transparent"><strong>Text "START" to:</strong> 88788</li>
+                    <li class="list-group-item bg-transparent"><strong>Global Directory:</strong> <a href="https://www.hotpeaches.net" target="_blank">hotpeaches.net</a></li>
+                    <li class="list-group-item bg-transparent"><strong>UN Women Resources:</strong> <a href="https://www.unwomen.org/en" target="_blank">unwomen.org</a></li>
+                    <li class="list-group-item bg-transparent"><strong>RAINN (Sexual Assault):</strong> 1-800-656-4673</li>
+                </ul>
+                <p class="text-center mt-4 text-muted small">Add local hotlines for your region as needed.</p>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-0 p-4" style="background: linear-gradient(to bottom, #e8d4ff, #ffd4f8); border-radius: 20px;">
+                <h3 class="text-center mb-4 text-danger fw-bold">Get in Touch</h3>
+                <p class="text-center text-muted mb-4">Questions? Feedback? Suggestions? Reach out anonymously.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-danger btn-lg px-5">Send Message</button>
+                    </div>
+                    <small class="d-block text-center mt-3 text-muted">
+                        This form is for general contact/feedback (not incident reports). Reports remain fully anonymous via the Report page.
+                    </small>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center my-5">
+        <p class="lead text-muted">Together, we can end gender-based violence. 💜</p>
+    </div>
+</div>
+{% endblock %}

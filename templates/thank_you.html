@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Thank You{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="my-5">
+                <h1 class="display-4 text-success mb-4">Thank You</h1>
+                <p class="lead mb-4">Your report has been submitted successfully and anonymously.</p>
+                <p class="mb-5">We are reviewing it carefully and will take appropriate action.<br>You are not alone — help is available.</p>
+                <a href="{% url 'home' %}" class="btn btn-primary btn-lg px-5">Return to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

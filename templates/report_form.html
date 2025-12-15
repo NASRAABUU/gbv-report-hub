@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit Report{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 text-danger">Submit a Report</h2>
+                    <p class="text-center text-muted mb-5">
+                        Your report is completely anonymous unless you choose to provide contact information.<br>
+                        Thank you for speaking up — your voice matters.
+                    </p>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            {{ form.as_p }}
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-danger btn-lg">Submit Report</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
